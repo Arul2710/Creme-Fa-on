@@ -60,8 +60,8 @@ function renderFooter() {
         <!-- Brand Column -->
         <div class="sm:col-span-2 lg:col-span-4">
           <a href="index.html" class="inline-flex items-center gap-2 mb-5 sm:mb-6">
-            <span class="font-playfair text-lg sm:text-xl lg:text-2xl font-bold footer-brand-text tracking-tight">C<span class="text-[#c9a96e]">F</span>B</span>
-            <span class="hidden sm:inline text-[0.6rem] uppercase tracking-[4px] footer-brand-sub mt-1 whitespace-nowrap font-medium">Cr&egrave;me Fa&ccedil;on</span>
+            <span class="font-playfair text-[20px] font-extrabold footer-brand-text tracking-tight">C<span class="text-[#c9a96e]">F</span>B</span>
+            <span class="hidden sm:inline text-[0.6rem] uppercase tracking-[4px] footer-brand-sub mt-1 whitespace-nowrap font-bold">Cr&egrave;me Fa&ccedil;on</span>
           </a>
           <p class="footer-desc text-sm leading-relaxed mb-6 sm:mb-7 max-w-xs lg:max-w-[280px]">Curating the finest fashion pieces from world-renowned designers. Exclusive clothing, accessories, and lifestyle products that define modern elegance.</p>
           <div class="flex gap-3">

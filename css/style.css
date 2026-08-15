@@ -292,14 +292,14 @@ body {
 .price-discount { color: #dc2626; font-size: 0.75rem; font-weight: 600; }
 
 /* Timeline */
-.timeline-item { position: relative; padding-left: 40px; }
+.timeline-item { position: relative; padding-inline-start: 40px; }
 .timeline-item::before {
-  content: ''; position: absolute; left: 12px; top: 30px;
+  content: ''; position: absolute; inset-inline-start: 12px; top: 30px;
   width: 2px; height: calc(100% + 20px); background: var(--gray-200);
 }
 .timeline-item:last-child::before { display: none; }
 .timeline-dot {
-  position: absolute; left: 2px; top: 6px;
+  position: absolute; inset-inline-start: 2px; top: 6px;
   width: 22px; height: 22px; border-radius: 50%;
   background: var(--secondary); border: 3px solid white;
   display: flex; align-items: center; justify-content: center;

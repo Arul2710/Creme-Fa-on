@@ -53,7 +53,10 @@ function renderNavbar(activePage) {
   <!-- Mobile Slide Menu (right side) -->
   <div id="mobileMenu" class="mobile-slide-menu">
     <div class="mobile-slide-header">
-      <a href="index.html" class="font-playfair text-xl font-bold dark:text-white">C<span class="text-[#c9a96e]">F</span>B</a>
+      <a href="index.html" class="flex items-center gap-1 flex-shrink-0 min-w-0">
+        <span class="font-playfair text-[40px] font-extrabold dark:text-white tracking-tight">C<span class="text-[#c9a96e]">F</span>B</span>
+        <span class="inline-block text-[12px] uppercase tracking-[5px] font-black text-gray-500 dark:text-gray-400 ml-1 mt-1 whitespace-nowrap">Crème Façon</span>
+      </a>
       <button onclick="closeMobileMenu()" class="mobile-close-btn" aria-label="Close menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -145,18 +148,18 @@ function renderNavbar(activePage) {
 
         <!-- Logo (always left) -->
         <a href="index.html" class="flex items-center gap-1 flex-shrink-0 min-w-0">
-          <span class="font-playfair text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">C<span class="text-[#c9a96e]">F</span>B</span>
-          <span class="hidden md:inline text-[0.6rem] uppercase tracking-[4px] text-gray-500 dark:text-gray-400 ml-2 mt-1 whitespace-nowrap">Crème Façon</span>
+          <span class="font-playfair text-[40px] font-extrabold text-gray-900 dark:text-white tracking-tight">C<span class="text-[#c9a96e]">F</span>B</span>
+          <span class="inline-block text-[12px] uppercase tracking-[5px] sm:tracking-[5px] font-black text-gray-500 dark:text-gray-400 ml-1 sm:ml-2 mt-1 whitespace-nowrap">Crème Façon</span>
         </a>
 
         <!-- Desktop Navigation (center) -->
         <div class="hidden lg:flex items-center gap-8">
-          <div class="relative dropdown">
-            <a href="index.html" class="nav-link flex items-center gap-1 ${activePage === 'home' ? 'active' : ''}">
+          <div class="relative group">
+            <button class="nav-link flex items-center gap-1 ${activePage === 'home' ? 'active' : ''} outline-none cursor-pointer">
               Home
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </a>
-            <div class="dropdown-menu absolute top-full left-0 mt-2 bg-white dark:bg-[#1a1a1a] shadow-xl rounded-lg py-3 min-w-[180px]">
+              <svg class="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="absolute top-full left-0 mt-2 bg-white dark:bg-[#1a1a1a] shadow-xl rounded-lg py-3 min-w-[180px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[1001]">
               <a href="index.html" class="block px-5 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:text-[#c9a96e] dark:hover:text-[#c9a96e] hover:bg-gray-50 dark:hover:bg-white/5 transition-all">Home 1</a>
               <a href="home2.html" class="block px-5 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:text-[#c9a96e] dark:hover:text-[#c9a96e] hover:bg-gray-50 dark:hover:bg-white/5 transition-all">Home 2</a>
             </div>
@@ -436,13 +439,13 @@ function renderNavbar(activePage) {
   }
 
   /* Close desktop account dropdown on outside click */
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     const wrap = document.getElementById('accountDropdownWrap');
     if (wrap && !wrap.contains(e.target)) closeAccountDropdown();
   });
 
   /* Close desktop account dropdown on Escape */
-  document.addEventListener('keydown', function(e) {
+  document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeAccountDropdown();
       closeMobileMenu();
@@ -452,13 +455,13 @@ function renderNavbar(activePage) {
   /* Desktop hover for account dropdown */
   var accountWrap = document.getElementById('accountDropdownWrap');
   if (accountWrap) {
-    accountWrap.addEventListener('mouseenter', function() {
+    accountWrap.addEventListener('mouseenter', function () {
       if (!isMobileView()) {
         var dd = document.getElementById('accountDropdown');
         if (dd) dd.classList.add('show');
       }
     });
-    accountWrap.addEventListener('mouseleave', function() {
+    accountWrap.addEventListener('mouseleave', function () {
       if (!isMobileView()) closeAccountDropdown();
     });
   }
